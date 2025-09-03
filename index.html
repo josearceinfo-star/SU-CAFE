@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Restaurante</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Gestión de Restaurante</h1>
+    </header>
+
+    <main id="app-root">
+        <!-- El contenido de la aplicación se renderizará aquí -->
+        <div id="auth-container">
+            <h2>Iniciar Sesión</h2>
+            <form id="login-form">
+                <input type="email" id="login-email" placeholder="Correo electrónico" required>
+                <input type="password" id="login-password" placeholder="Contraseña" required>
+                <button type="submit">Entrar</button>
+            </form>
+            <p id="login-error" class="error-message"></p>
+        </div>
+        <div id="main-app" class="hidden">
+            <div id="user-info">
+                <span id="user-email"></span>
+                <button id="logout-button">Cerrar Sesión</button>
+            </div>
+            <hr>
+            <h2>Mapa de Mesas</h2>
+            <div id="table-map-container">
+                <!-- Las áreas y mesas se renderizarán aquí dinámicamente -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Firebase SDKs -->
+    <!-- El usuario deberá configurar esto con su proyecto de Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+    <!-- Nuestros scripts -->
+    <script src="firebase-config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

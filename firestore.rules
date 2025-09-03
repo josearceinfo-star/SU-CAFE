@@ -1,0 +1,52 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // --- Default Security ---
+    // By default, deny all reads and writes to prevent any unauthorized access
+    // to collections not explicitly defined below.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- User Data Security ---
+    // Users can create their own user document, and can only read/update/delete their own.
+    match /users/{userId} {
+      allow create: if request.auth != null;
+      allow read, update, delete: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // --- General Collections Security ---
+    // For the MVP, we allow any authenticated user to read and write to the main
+    // business collections. This will be refined later with role-based access
+    // (e.g., only 'admins' can edit menuItems).
+    // A future improvement would be to also check if the user belongs to the
+    // restaurant they are trying to access data from.
+    // e.g., `get(/databases/$(database)/documents/users/$(request.auth.uid)).data.restaurantId == resource.data.restaurantId`
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    match /restaurants/{restaurantId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    match /areas/{areaId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    match /tables/{tableId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    match /menuItems/{itemId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    match /orders/{orderId} {
+      allow read, write: if isAuthenticated();
+    }
+  }
+}
